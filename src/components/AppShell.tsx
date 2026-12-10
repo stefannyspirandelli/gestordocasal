@@ -7,6 +7,7 @@ import {
   CloudOff,
   HeartHandshake,
   LayoutDashboard,
+  LogOut,
   Moon,
   Plus,
   Receipt,
@@ -32,6 +33,8 @@ interface AppShellProps {
   onToggleTheme: () => void;
   onOpenQuickAdd: () => void;
   syncStatus: SyncStatus;
+  userEmail?: string | null;
+  onSignOut?: () => void;
   children: React.ReactNode;
 }
 
@@ -55,6 +58,8 @@ export const AppShell: React.FC<AppShellProps> = ({
   onToggleTheme,
   onOpenQuickAdd,
   syncStatus,
+  userEmail,
+  onSignOut,
   children,
 }) => {
   const activeUser = people.find((p) => p.id === activeUserId) ?? people[0];
@@ -170,6 +175,39 @@ export const AppShell: React.FC<AppShellProps> = ({
               </>
             )}
           </div>
+          {userEmail && onSignOut && (
+            <div
+              style={{
+                borderTop: '1px solid var(--border-color)',
+                paddingTop: 8,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: 6,
+              }}
+            >
+              <span
+                style={{
+                  fontSize: '0.72rem',
+                  color: 'var(--text-muted)',
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                  whiteSpace: 'nowrap',
+                }}
+                title={userEmail}
+              >
+                {userEmail}
+              </span>
+              <button
+                className="btn btn-ghost btn-sm"
+                onClick={onSignOut}
+                title="Sair"
+                style={{ padding: '4px 6px' }}
+              >
+                <LogOut size={14} />
+              </button>
+            </div>
+          )}
         </div>
       </aside>
 
@@ -265,6 +303,16 @@ export const AppShell: React.FC<AppShellProps> = ({
                 <Plus size={15} />
                 <span>Gasto Rápido</span>
               </button>
+
+              {userEmail && onSignOut && (
+                <button
+                  className="btn btn-ghost btn-sm"
+                  onClick={onSignOut}
+                  title={`Sair (${userEmail})`}
+                >
+                  <LogOut size={15} />
+                </button>
+              )}
             </div>
           </div>
         </header>

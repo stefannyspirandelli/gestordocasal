@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AppShell, type NavTab, type SyncStatus } from './components/AppShell';
 import { AnnualPlanView } from './components/AnnualPlanView';
+import { AuthGate } from './components/AuthGate';
 import { DashboardView } from './components/DashboardView';
 import { GoalsView } from './components/GoalsView';
 import { MovementsView } from './components/MovementsView';
@@ -8,10 +9,14 @@ import { ProfileSettingsView } from './components/ProfileSettingsView';
 import { QuickEntryModal } from './components/QuickEntryModal';
 import { DEFAULT_MONTH, SEED_STATE } from './data/seedData';
 import {
+  getCurrentSession,
   isSupabaseConfigured,
   loadRemoteState,
+  onAuthChange,
   saveRemoteState,
+  signOutUser,
   subscribeRemoteState,
+  type Session,
 } from './lib/supabase';
 import type { AppState, FinanceItem, GoalItem, PersonId, PersonProfile } from './types/finance';
 import { computeMonthSummary, updateRecurringFromMonth } from './utils/calculations';
@@ -39,6 +44,8 @@ export function App() {
   const [syncStatus, setSyncStatus] = useState<SyncStatus>(
     isSupabaseConfigured ? 'saving' : 'local'
   );
+  const [session, setSession] = useState<Session | null>(null);
+  const [authChecking, setAuthChecking] = useState<boolean>(isSupabaseConfigured);
   const remoteLoadedRef = useRef(false);
   const lastRemoteUpdatedAtRef = useRef<string | null>(null);
 
@@ -63,9 +70,29 @@ export function App() {
     }
   }, [state]);
 
-  // Load & subscribe to Supabase if configured
+  // Watch Supabase Auth session when configured
   useEffect(() => {
     if (!isSupabaseConfigured) return;
+    let cancelled = false;
+    getCurrentSession().then((curr) => {
+      if (!cancelled) {
+        setSession(curr);
+        setAuthChecking(false);
+      }
+    });
+    const unsubscribe = onAuthChange((nextSession) => {
+      setSession(nextSession);
+      setAuthChecking(false);
+    });
+    return () => {
+      cancelled = true;
+      unsubscribe();
+    };
+  }, []);
+
+  // Load & subscribe to Supabase if configured and authenticated
+  useEffect(() => {
+    if (!isSupabaseConfigured || !session) return;
     let cancelled = false;
 
     loadRemoteState().then((remote) => {
@@ -76,7 +103,6 @@ export function App() {
         setState(remote);
         setSyncStatus('synced');
       } else {
-        // First connection: seed remote database with initial state
         saveRemoteState(state).then((res) => {
           if (!cancelled) setSyncStatus(res.ok ? 'synced' : 'error');
         });
@@ -95,11 +121,11 @@ export function App() {
       unsubscribe();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [session]);
 
   // Auto-save changes to Supabase (debounced)
   useEffect(() => {
-    if (!isSupabaseConfigured || !remoteLoadedRef.current) return;
+    if (!isSupabaseConfigured || !session || !remoteLoadedRef.current) return;
     if (state.updatedAt === lastRemoteUpdatedAtRef.current) return;
 
     const timer = window.setTimeout(() => {
@@ -111,7 +137,7 @@ export function App() {
     }, 800);
 
     return () => window.clearTimeout(timer);
-  }, [state]);
+  }, [state, session]);
 
   const summary = useMemo(
     () => computeMonthSummary(state, selectedMonth),
@@ -249,6 +275,27 @@ export function App() {
     setModalOpen(true);
   };
 
+  if (isSupabaseConfigured && authChecking) {
+    return (
+      <div
+        style={{
+          minHeight: '100vh',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          color: 'var(--text-secondary)',
+          fontWeight: 700,
+        }}
+      >
+        Verificando acesso...
+      </div>
+    );
+  }
+
+  if (isSupabaseConfigured && !session) {
+    return <AuthGate coupleName={state.config.coupleName} />;
+  }
+
   return (
     <>
       <AppShell
@@ -263,6 +310,11 @@ export function App() {
         onToggleTheme={handleToggleTheme}
         onOpenQuickAdd={openQuickAdd}
         syncStatus={syncStatus}
+        userEmail={session?.user?.email}
+        onSignOut={() => {
+          remoteLoadedRef.current = false;
+          void signOutUser();
+        }}
       >
         {activeTab === 'dashboard' && (
           <DashboardView
