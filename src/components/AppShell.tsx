@@ -14,6 +14,7 @@ import {
   Settings2,
   Sun,
   Target,
+  Trash2,
 } from 'lucide-react';
 import type { PersonId, PersonProfile } from '../types/finance';
 import { addMonths, formatMonthLabel } from '../utils/format';
@@ -32,6 +33,7 @@ interface AppShellProps {
   onSwitchUser: (id: PersonId) => void;
   onToggleTheme: () => void;
   onOpenQuickAdd: () => void;
+  onClearAll?: () => void;
   syncStatus: SyncStatus;
   userEmail?: string | null;
   onSignOut?: () => void;
@@ -57,6 +59,7 @@ export const AppShell: React.FC<AppShellProps> = ({
   onSwitchUser,
   onToggleTheme,
   onOpenQuickAdd,
+  onClearAll,
   syncStatus,
   userEmail,
   onSignOut,
@@ -303,6 +306,18 @@ export const AppShell: React.FC<AppShellProps> = ({
                 <Plus size={15} />
                 <span>Gasto Rápido</span>
               </button>
+
+              {onClearAll && (
+                <button
+                  className="btn btn-secondary btn-sm"
+                  onClick={onClearAll}
+                  title="Excluir todos os lançamentos e metas para começar do zero"
+                  style={{ color: 'var(--expense)' }}
+                >
+                  <Trash2 size={15} />
+                  <span>Excluir Tudo</span>
+                </button>
+              )}
 
               {userEmail && onSignOut && (
                 <button

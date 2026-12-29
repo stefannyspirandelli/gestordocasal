@@ -1,6 +1,6 @@
 import type { AppState } from '../types/finance';
 
-export const DEFAULT_MONTH = '2026-12';
+export const DEFAULT_MONTH = '2027-01';
 
 export const SEED_STATE: AppState = {
   config: {
@@ -41,7 +41,7 @@ export const SEED_STATE: AppState = {
       ownerId: 'p1',
       amount: 2500.0,
       frequency: 'recurring',
-      startMonth: '2026-12',
+      startMonth: '2027-01',
       createdAt: '2026-12-01T10:00:00Z',
     },
     {
@@ -54,7 +54,7 @@ export const SEED_STATE: AppState = {
       ownerId: 'p2',
       amount: 4572.32,
       frequency: 'recurring',
-      startMonth: '2026-12',
+      startMonth: '2027-01',
       createdAt: '2026-12-01T10:00:00Z',
     },
     {
@@ -67,7 +67,7 @@ export const SEED_STATE: AppState = {
       ownerId: 'p2',
       amount: 900.0,
       frequency: 'recurring',
-      startMonth: '2026-12',
+      startMonth: '2027-01',
       createdAt: '2026-12-01T10:00:00Z',
     },
 
@@ -82,7 +82,7 @@ export const SEED_STATE: AppState = {
       ownerId: 'p2',
       amount: 360.0,
       frequency: 'one_time',
-      startMonth: '2026-12',
+      startMonth: '2027-01',
       createdAt: '2026-12-01T10:00:00Z',
     },
     {
@@ -95,7 +95,7 @@ export const SEED_STATE: AppState = {
       ownerId: 'p2',
       amount: 266.67,
       frequency: 'one_time',
-      startMonth: '2026-12',
+      startMonth: '2027-01',
       createdAt: '2026-12-01T10:00:00Z',
     },
     {
@@ -108,7 +108,7 @@ export const SEED_STATE: AppState = {
       ownerId: 'p2',
       amount: 187.0,
       frequency: 'one_time',
-      startMonth: '2026-12',
+      startMonth: '2027-01',
       createdAt: '2026-12-01T10:00:00Z',
     },
     {
@@ -121,7 +121,7 @@ export const SEED_STATE: AppState = {
       ownerId: 'p1',
       amount: 84.99,
       frequency: 'installment',
-      startMonth: '2026-12',
+      startMonth: '2027-01',
       installmentStartNumber: 4,
       installmentsTotal: 10,
       createdAt: '2026-12-01T10:00:00Z',
@@ -136,7 +136,7 @@ export const SEED_STATE: AppState = {
       ownerId: 'p1',
       amount: 100.0,
       frequency: 'one_time',
-      startMonth: '2026-12',
+      startMonth: '2027-01',
       createdAt: '2026-12-01T10:00:00Z',
     },
     {
@@ -149,7 +149,7 @@ export const SEED_STATE: AppState = {
       ownerId: 'p1',
       amount: 199.74,
       frequency: 'installment',
-      startMonth: '2026-12',
+      startMonth: '2027-01',
       installmentStartNumber: 2,
       installmentsTotal: 4,
       createdAt: '2026-12-01T10:00:00Z',
@@ -164,7 +164,7 @@ export const SEED_STATE: AppState = {
       ownerId: 'p1',
       amount: 47.45,
       frequency: 'one_time',
-      startMonth: '2026-12',
+      startMonth: '2027-01',
       createdAt: '2026-12-01T10:00:00Z',
     },
     {
@@ -177,7 +177,7 @@ export const SEED_STATE: AppState = {
       ownerId: 'p1',
       amount: 1357.0,
       frequency: 'installment',
-      startMonth: '2026-12',
+      startMonth: '2027-01',
       installmentStartNumber: 2,
       installmentsTotal: 5,
       createdAt: '2026-12-01T10:00:00Z',
@@ -192,7 +192,7 @@ export const SEED_STATE: AppState = {
       ownerId: 'p1',
       amount: 150.0,
       frequency: 'one_time',
-      startMonth: '2026-12',
+      startMonth: '2027-01',
       createdAt: '2026-12-01T10:00:00Z',
     },
     {
@@ -205,7 +205,7 @@ export const SEED_STATE: AppState = {
       ownerId: 'p1',
       amount: 275.49,
       frequency: 'one_time',
-      startMonth: '2026-12',
+      startMonth: '2027-01',
       createdAt: '2026-12-01T10:00:00Z',
     },
     {
@@ -218,7 +218,7 @@ export const SEED_STATE: AppState = {
       ownerId: 'p1',
       amount: 156.0,
       frequency: 'one_time',
-      startMonth: '2026-12',
+      startMonth: '2027-01',
       createdAt: '2026-12-01T10:00:00Z',
     },
 
@@ -232,7 +232,7 @@ export const SEED_STATE: AppState = {
       ownerId: 'p1',
       amount: 12.0,
       frequency: 'recurring',
-      startMonth: '2026-12',
+      startMonth: '2027-01',
       createdAt: '2026-12-01T10:00:00Z',
     },
     {
@@ -244,7 +244,7 @@ export const SEED_STATE: AppState = {
       ownerId: 'p1',
       amount: 120.0,
       frequency: 'recurring',
-      startMonth: '2026-12',
+      startMonth: '2027-01',
       createdAt: '2026-12-01T10:00:00Z',
     },
     {
@@ -256,7 +256,7 @@ export const SEED_STATE: AppState = {
       ownerId: 'p1',
       amount: 7.95,
       frequency: 'recurring',
-      startMonth: '2026-12',
+      startMonth: '2027-01',
       createdAt: '2026-12-01T10:00:00Z',
     },
     {
@@ -268,7 +268,7 @@ export const SEED_STATE: AppState = {
       ownerId: 'p2',
       amount: 120.0,
       frequency: 'recurring',
-      startMonth: '2026-12',
+      startMonth: '2027-01',
       createdAt: '2026-12-01T10:00:00Z',
     },
     {
@@ -280,7 +280,7 @@ export const SEED_STATE: AppState = {
       ownerId: 'p2',
       amount: 114.4,
       frequency: 'recurring',
-      startMonth: '2026-12',
+      startMonth: '2027-01',
       createdAt: '2026-12-01T10:00:00Z',
     },
     {
@@ -292,7 +292,7 @@ export const SEED_STATE: AppState = {
       ownerId: 'p2',
       amount: 57.21,
       frequency: 'recurring',
-      startMonth: '2026-12',
+      startMonth: '2027-01',
       createdAt: '2026-12-01T10:00:00Z',
     },
     {
@@ -304,7 +304,7 @@ export const SEED_STATE: AppState = {
       ownerId: 'p2',
       amount: 19.9,
       frequency: 'recurring',
-      startMonth: '2026-12',
+      startMonth: '2027-01',
       createdAt: '2026-12-01T10:00:00Z',
     },
     {
@@ -316,7 +316,7 @@ export const SEED_STATE: AppState = {
       ownerId: 'p2',
       amount: 7.95,
       frequency: 'recurring',
-      startMonth: '2026-12',
+      startMonth: '2027-01',
       createdAt: '2026-12-01T10:00:00Z',
     },
 
@@ -330,7 +330,7 @@ export const SEED_STATE: AppState = {
       ownerId: 'p2',
       amount: 14.9,
       frequency: 'recurring',
-      startMonth: '2026-12',
+      startMonth: '2027-01',
       createdAt: '2026-12-01T10:00:00Z',
     },
     {
@@ -342,7 +342,7 @@ export const SEED_STATE: AppState = {
       ownerId: 'p2',
       amount: 29.9,
       frequency: 'recurring',
-      startMonth: '2026-12',
+      startMonth: '2027-01',
       createdAt: '2026-12-01T10:00:00Z',
     },
     {
@@ -354,7 +354,7 @@ export const SEED_STATE: AppState = {
       ownerId: 'p2',
       amount: 20.9,
       frequency: 'recurring',
-      startMonth: '2026-12',
+      startMonth: '2027-01',
       createdAt: '2026-12-01T10:00:00Z',
     },
     {
@@ -367,7 +367,7 @@ export const SEED_STATE: AppState = {
       ownerId: 'p2',
       amount: 225.61,
       frequency: 'recurring',
-      startMonth: '2026-12',
+      startMonth: '2027-01',
       createdAt: '2026-12-01T10:00:00Z',
     },
 
@@ -381,7 +381,7 @@ export const SEED_STATE: AppState = {
       ownerId: 'p1',
       amount: 3006.54,
       frequency: 'one_time',
-      startMonth: '2026-12',
+      startMonth: '2027-01',
       createdAt: '2026-12-01T10:00:00Z',
     },
     {
@@ -393,7 +393,7 @@ export const SEED_STATE: AppState = {
       ownerId: 'p1',
       amount: 1508.66,
       frequency: 'one_time',
-      startMonth: '2026-12',
+      startMonth: '2027-01',
       createdAt: '2026-12-01T10:00:00Z',
     },
     {
@@ -405,7 +405,7 @@ export const SEED_STATE: AppState = {
       ownerId: 'p1',
       amount: 120.98,
       frequency: 'one_time',
-      startMonth: '2026-12',
+      startMonth: '2027-01',
       createdAt: '2026-12-01T10:00:00Z',
     },
     {
@@ -418,7 +418,7 @@ export const SEED_STATE: AppState = {
       ownerId: 'p1',
       amount: 187.0,
       frequency: 'one_time',
-      startMonth: '2026-12',
+      startMonth: '2027-01',
       createdAt: '2026-12-01T10:00:00Z',
     },
     {
@@ -430,7 +430,7 @@ export const SEED_STATE: AppState = {
       ownerId: 'p2',
       amount: 2016.22,
       frequency: 'one_time',
-      startMonth: '2026-12',
+      startMonth: '2027-01',
       createdAt: '2026-12-01T10:00:00Z',
     },
     {
@@ -442,7 +442,7 @@ export const SEED_STATE: AppState = {
       ownerId: 'p2',
       amount: 17.92,
       frequency: 'one_time',
-      startMonth: '2026-12',
+      startMonth: '2027-01',
       createdAt: '2026-12-01T10:00:00Z',
     },
     {
@@ -455,7 +455,7 @@ export const SEED_STATE: AppState = {
       ownerId: 'p2',
       amount: 240.0,
       frequency: 'recurring',
-      startMonth: '2026-12',
+      startMonth: '2027-01',
       createdAt: '2026-12-01T10:00:00Z',
     },
 

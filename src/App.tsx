@@ -309,6 +309,20 @@ export function App() {
         onSwitchUser={handleSwitchUser}
         onToggleTheme={handleToggleTheme}
         onOpenQuickAdd={openQuickAdd}
+        onClearAll={() => {
+          if (
+            window.confirm(
+              'Tem certeza que deseja excluir todas as entradas e saídas para começar do zero?'
+            )
+          ) {
+            setState((prev) => ({
+              ...prev,
+              items: [],
+              paidOverrides: {},
+              monthlyOverrides: {},
+            }));
+          }
+        }}
         syncStatus={syncStatus}
         userEmail={session?.user?.email}
         onSignOut={() => {
